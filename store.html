@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kusanagi store</title>
-<meta name="claude:search" content="Store page for cosmetics in the Kusanagi client. Lists wearable items as pixel-textured tiles; New Year's Bundle and Galactic Bundle, $7.99 each, and Panda Buddy, $1.99, all coming soon.">
+<meta name="claude:search" content="Store page for cosmetics in the Kusanagi client. Lists wearable items as pixel-textured tiles; New Year's Bundle and Galactic Bundle, $7.99 each, and Panda Buddy, $1.99, all coming soon. The Kusanagi Crown is the owner's and not for sale.">
 <meta name="description" content="Cosmetics for the Kusanagi client.">
 <link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
 </head>
@@ -21,35 +21,34 @@ header{background:linear-gradient(#0e082033,var(--night)),url(space/sky.jpg) 62%
 .it.bundle h3{font-size:28px} .it .in{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px} .it .in b{font-weight:600;display:block;color:var(--text)} .it .in li{color:var(--dim);font-size:16px;line-height:1.4;padding-left:18px;position:relative} .it .in li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--pink)}
 .it .price,.it .play{align-self:flex-start} .it .price{margin-top:auto;padding-top:14px} .it .play{align-self:stretch}
 #how{padding:40px 0 96px} #how ul{padding-left:22px;margin-top:16px;color:var(--dim)} #how li{margin-top:8px}
+#buy{border:0;padding:28px;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;color:var(--text);background:var(--raise);box-shadow:inset 0 4px #ffffff14,0 24px 80px #000c} #buy::backdrop{background:#080414d9}
+#buy h2{font-size:30px;padding-right:44px} #buy .cost{font-size:20px;font-weight:600;margin-top:4px} #buy .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;background:none;color:var(--dim);font:400 32px/1 Chakra;cursor:pointer} #buy .x:hover{color:var(--text)}
+#buy fieldset{border:0;padding:0;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px} #buy legend,#buy .name>label{font-weight:600;margin-bottom:8px;display:block;padding:0}
+#buy fieldset input{position:absolute;opacity:0} #buy fieldset span{display:grid;place-items:center;min-height:48px;padding:6px 10px;text-align:center;background:#140b2b;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer} #buy fieldset input:checked+span{box-shadow:inset 0 0 0 3px var(--lamp);background:#33205f} #buy fieldset input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
+#buy .name{margin-top:18px} #buy .row{display:flex;gap:12px;align-items:center} #buy .row input{flex:1;min-height:50px;padding:0 14px;border:0;font:500 18px Chakra;color:var(--text);background:#140b2b;box-shadow:inset 0 0 0 2px var(--line)} #buy .row input:focus{outline:0;box-shadow:inset 0 0 0 3px var(--lamp)} #buy .row img{width:48px;height:48px;image-rendering:pixelated}
+#buy .say{font-size:15px;margin-top:6px;min-height:24px} #buy .say.ok{color:#a8f0c0} #buy .say.no,#buy .err{color:#ffb0c0} #buy .err:empty{display:none} #buy .gets{margin-top:10px;font-weight:600} #buy .gets:empty{display:none} #buy .play{width:100%;border:0;font-family:inherit;margin-top:14px;cursor:pointer} #buy .play[aria-disabled]{cursor:default} #buy .err{margin-top:10px} #buy .fine{font-size:14px;color:var(--dim);margin-top:14px;line-height:1.5}
+.it .play:not([aria-disabled]){cursor:pointer} .it .mine{margin-top:14px;font-weight:600;color:#ffd98a} #note{background:#33205f;padding:14px 18px;margin-bottom:20px;box-shadow:inset 4px 0 var(--lamp)}
 </style>
 <header><div class="wrap"><h1>Store</h1><p>Cosmetics you wear in Kusanagi. The first ones are on the way, so you can look around but not buy yet.</p></div></header>
 <main class="wrap">
+<p id="note" role="status" hidden></p>
 <div id="bundles"></div>
 <div id="items"></div>
-<section id="how"><h2>How cosmetics work</h2><ul><li>Only people using Kusanagi can see them. Everyone else sees your normal skin.</li><li>They're just for looks. They never change how you play.</li><li>They belong to one Minecraft account.</li></ul></section>
+<section id="how"><h2>How cosmetics work</h2><ul><li>Only people using Kusanagi can see them. Everyone else sees your normal skin.</li><li>They're just for looks. They never change how you play.</li><li>They belong to one Minecraft account. You type the username when you buy.</li><li>You can gift them to a friend.</li></ul></section>
 </main>
 <footer><div class="wrap"><p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></div></footer>
-<script>
-{ // Items come from store.json: [{ "name": "", "about": "", "picture": "img/x.webp", "price": "$1.99" }]. A bundle also has "video" and "inside": [["Item", "what it does"]]. There is no checkout yet, so the button is off.
-  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-  const tile = (it) => {
-    const box = make('article', 'it'), pic = make('div', 'pic');
-    if (it.inside) box.classList.add('bundle');
-    if (it.video) { // Plays by itself, silently, while it is on screen. People who ask for less motion press play instead.
-      const v = make('video'); Object.assign(v, { src: it.video, poster: it.picture, muted: true, loop: true, playsInline: true, preload: 'metadata' }); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', `${it.name}, worn by a turning character`);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls = true; else new IntersectionObserver((e) => (e[0].isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause()), { threshold: .2 }).observe(v);
-      pic.append(v);
-    } else if (it.picture) { const i = make('img'); i.src = it.picture; i.alt = ''; pic.append(i); }
-    else pic.innerHTML = '<svg viewBox="0 0 16 18" fill="#cda4ff" aria-hidden="true"><path d="M4 8V5h1V3h1V2h4v1h1v2h1v3h2v9H2V8zm2 0h4V5H9V4H7v1H6zm1 3v3h2v-3z"/></svg>';
-    box.append(pic, make('h3', '', it.name), make('p', '', it.about));
-    if (it.inside) { const ul = make('ul', 'in'); for (const [name, about] of it.inside) { const li = make('li'); li.append(make('b', '', name), about); ul.append(li); } box.append(ul); }
-    if (it.price) { const b = make('button', 'play', 'Coming soon'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-disabled', 'true'); box.append(make('strong', 'price', `${it.price} USD`), b); }
-    return box;
-  };
-  const draw = (all) => { document.getElementById('bundles').replaceChildren(...all.filter((x) => x.inside).map(tile)); document.getElementById('items').replaceChildren(...all.filter((x) => !x.inside).map(tile), tile({ name: 'Hidden item', about: 'Someone already has this one. It isn’t for sale.' })); };
-  draw([]);
-  fetch('store.json', { cache: 'no-cache' }).then((r) => r.json()).then((all) => { if (Array.isArray(all)) draw(all); }).catch(() => {});
-}
-</script>
+<dialog id="buy" aria-labelledby="buy-name">
+<form method="dialog"><button class="x" aria-label="Close" formnovalidate>&times;</button></form>
+<h2 id="buy-name"></h2><p class="cost"></p>
+<form id="who" novalidate>
+<fieldset><legend>Who is it for?</legend><label><input type="radio" name="for" value="me" checked><span>Me</span></label><label><input type="radio" name="for" value="gift"><span>A friend (gift)</span></label></fieldset>
+<div class="name"><label for="me">Your Minecraft username</label><div class="row"><input id="me" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="Steve"><img alt="" hidden></div><p class="say" role="status"></p></div>
+<div class="name" id="friend" hidden><label for="them">Your friend's Minecraft username</label><div class="row"><input id="them" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="Alex"><img alt="" hidden></div><p class="say" role="status"></p></div>
+<p class="gets"></p>
+<button class="play" type="submit">Go to checkout</button><p class="err" role="alert"></p>
+<p class="fine">You pay on Tebex. Kusanagi never sees your card. Check the skin before you pay, because the cosmetic goes to that account.</p>
+</form>
+</dialog>
+<script src="store.js"></script>
 </body>
 </html>

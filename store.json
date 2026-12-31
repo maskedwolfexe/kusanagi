@@ -18,7 +18,8 @@
         "A pet that hops beside you and blows its party horn"
       ]
     ],
-    "price": "$7.99"
+    "price": "$7.99",
+    "id": "newyear"
   },
   {
     "name": "Galactic Bundle",
@@ -39,12 +40,23 @@
         "A mini galaxy friend who circles your shoulders"
       ]
     ],
-    "price": "$7.99"
+    "price": "$7.99",
+    "id": "galactic"
   },
   {
     "name": "Panda Buddy",
     "about": "A blocky panda with a galaxy scarf and a snack. It rides along on your shoulder.",
-    "picture": "img/panda.webp",
-    "price": "$1.99"
+    "picture": "img/panda-buddy.webp",
+    "price": "$1.99",
+    "id": "panda",
+    "video": "img/panda-buddy.mp4"
+  },
+  {
+    "id": "crown",
+    "name": "Kusanagi Crown",
+    "about": "Exclusive to the Owner",
+    "picture": "img/crown.webp",
+    "video": "img/crown.mp4",
+    "owner": true
   }
 ]
