@@ -17,13 +17,14 @@ header{background:linear-gradient(#0e082033,var(--night)),url(space/sky.jpg) 62%
 .it .pic{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(#4b2a86,#140a30 72%);margin-bottom:18px} .it .pic img{width:78%} .it .pic svg{width:34%}
 .it p{color:var(--dim);margin-top:6px;font-size:16px} .it .play{min-height:48px;font-size:17px;margin-top:18px;padding:6px 18px}
 .it .price{font-size:24px;margin-top:14px} .it .play{border:0;font-family:inherit;margin-top:14px}
-@media(min-width:720px){.it.bundle{grid-column:span 2}} .it video{width:100%;height:100%;object-fit:cover;display:block} .it.bundle .pic{overflow:hidden;background:#100825}
+#bundles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;margin-bottom:20px} .it video{width:100%;height:100%;object-fit:cover;display:block} .it.bundle .pic{overflow:hidden;background:#100825}
 .it.bundle h3{font-size:28px} .it .in{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px} .it .in b{font-weight:600;display:block;color:var(--text)} .it .in li{color:var(--dim);font-size:16px;line-height:1.4;padding-left:18px;position:relative} .it .in li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--pink)}
 .it .price,.it .play{align-self:flex-start} .it .price{margin-top:auto;padding-top:14px} .it .play{align-self:stretch}
 #how{padding:40px 0 96px} #how ul{padding-left:22px;margin-top:16px;color:var(--dim)} #how li{margin-top:8px}
 </style>
 <header><div class="wrap"><h1>Store</h1><p>Cosmetics you wear in Kusanagi. The first ones are on the way, so you can look around but not buy yet.</p></div></header>
 <main class="wrap">
+<div id="bundles"></div>
 <div id="items"></div>
 <section id="how"><h2>How cosmetics work</h2><ul><li>Only people using Kusanagi can see them. Everyone else sees your normal skin.</li><li>They're just for looks. They never change how you play.</li><li>They belong to one Minecraft account.</li></ul></section>
 </main>
@@ -45,9 +46,9 @@ header{background:linear-gradient(#0e082033,var(--night)),url(space/sky.jpg) 62%
     if (it.price) { const b = make('button', 'play', 'Coming soon'); b.type = 'button'; b.disabled = true; b.setAttribute('aria-disabled', 'true'); box.append(make('strong', 'price', `${it.price} USD`), b); }
     return box;
   };
-  const draw = (all) => document.getElementById('items').replaceChildren(...all.map(tile), tile({ name: 'Hidden item', about: 'Someone already has this one. It isn’t for sale.' }));
+  const draw = (all) => { document.getElementById('bundles').replaceChildren(...all.filter((x) => x.inside).map(tile)); document.getElementById('items').replaceChildren(...all.filter((x) => !x.inside).map(tile), tile({ name: 'Hidden item', about: 'Someone already has this one. It isn’t for sale.' })); };
   draw([]);
-  fetch('store.json').then((r) => r.json()).then((all) => { if (Array.isArray(all)) draw(all); }).catch(() => {});
+  fetch('store.json', { cache: 'no-cache' }).then((r) => r.json()).then((all) => { if (Array.isArray(all)) draw(all); }).catch(() => {});
 }
 </script>
 </body>
