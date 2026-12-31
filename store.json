@@ -1,5 +1,47 @@
 [
   {
+    "name": "New Year's Bundle",
+    "about": "Ring in 2027 with three things to wear and bring along.",
+    "picture": "img/newyear.webp",
+    "video": "img/newyear.mp4",
+    "inside": [
+      [
+        "Midnight Hat",
+        "2 0 2 7 bounces and spins on springs"
+      ],
+      [
+        "Firework Pack",
+        "A backpack with fizzing rockets and a ticking clock"
+      ],
+      [
+        "Party Penguin",
+        "A pet that hops beside you and blows its party horn"
+      ]
+    ],
+    "price": "$7.99"
+  },
+  {
+    "name": "Galactic Bundle",
+    "about": "A moving galaxy for your head, back and shoulders.",
+    "picture": "img/galactic.webp",
+    "video": "img/galactic.mp4",
+    "inside": [
+      [
+        "Galaxy Bandana",
+        "The Kusanagi logo glows and shines on your forehead"
+      ],
+      [
+        "Star Wings",
+        "Small wings that flap and glow"
+      ],
+      [
+        "Nova",
+        "A mini galaxy friend who circles your shoulders"
+      ]
+    ],
+    "price": "$7.99"
+  },
+  {
     "name": "Panda Buddy",
     "about": "A blocky panda with a galaxy scarf and a snack. It rides along on your shoulder.",
     "picture": "img/panda.webp",
