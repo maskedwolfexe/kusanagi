@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kusanagi store</title>
+<meta name="claude:search" content="Store page for cosmetics in the Kusanagi client. Lists wearable items as pixel-textured tiles; nothing is on sale yet.">
+<meta name="description" content="Cosmetics for the Kusanagi client.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Kusanagi</a><a href="index.html#features">Features</a><a href="index.html#install">Install</a><a href="store.html" aria-current="page">Store</a><a href="index.html#questions">Questions</a><a href="https://discord.gg/gPcEBK43cf">Discord</a></div></nav>
+<style>
+header{background:linear-gradient(#0e082033,var(--night)),url(space/sky.jpg) 62% 50%/cover;padding:96px 0 56px} header p{margin-top:16px;font-size:20px}
+#items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;padding-bottom:40px}
+.it{background:url(tex/slate.png) 0 0/96px;image-rendering:pixelated;padding:20px;display:flex;flex-direction:column;box-shadow:inset 0 4px #ffffff14}
+.it .pic{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(#4b2a86,#140a30 72%);margin-bottom:18px} .it .pic img{width:78%} .it .pic svg{width:34%}
+.it p{color:var(--dim);margin-top:6px;font-size:16px} .it .play{min-height:48px;font-size:17px;margin-top:18px;padding:6px 18px}
+#how{padding:40px 0 96px} #how ul{padding-left:22px;margin-top:16px;color:var(--dim)} #how li{margin-top:8px}
+</style>
+<header><div class="wrap"><h1>Store</h1><p>Cosmetics you wear in Kusanagi. The first ones are still being made, so nothing is on sale yet.</p></div></header>
+<main class="wrap">
+<div id="items"></div>
+<section id="how"><h2>How cosmetics work</h2><ul><li>Only people using Kusanagi can see them. Everyone else sees your normal skin.</li><li>They're just for looks. They never change how you play.</li><li>They belong to one Minecraft account.</li></ul></section>
+</main>
+<footer><div class="wrap"><p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></div></footer>
+<script>
+{ // Items come from store.json: [{ "name": "", "about": "", "picture": "img/x.webp" }]. No prices or checkout yet.
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const tile = (it) => {
+    const box = make('article', 'it'), pic = make('div', 'pic');
+    if (it.picture) { const i = make('img'); i.src = it.picture; i.alt = ''; pic.append(i); }
+    else pic.innerHTML = '<svg viewBox="0 0 16 18" fill="#cda4ff" aria-hidden="true"><path d="M4 8V5h1V3h1V2h4v1h1v2h1v3h2v9H2V8zm2 0h4V5H9V4H7v1H6zm1 3v3h2v-3z"/></svg>';
+    box.append(pic, make('h3', '', it.name), make('p', '', it.about));
+    return box;
+  };
+  const draw = (all) => document.getElementById('items').replaceChildren(...all.map(tile), tile({ name: 'Hidden item', about: 'Someone already has this one. It isn’t for sale.' }));
+  draw([]);
+  fetch('store.json').then((r) => r.json()).then((all) => { if (Array.isArray(all)) draw(all); }).catch(() => {});
+}
+</script>
+</body>
+</html>

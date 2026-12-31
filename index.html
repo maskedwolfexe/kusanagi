@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kusanagi client</title>
+<meta name="claude:search" content="Home page of Kusanagi, a free game launcher and client for Mac and Windows with a purple galaxy look. Shows a live 3D block island, features, download buttons and install steps, with a link to its cosmetics store.">
+<meta name="description" content="A fast, free client for Minecraft: Java Edition with a galaxy look. For Mac and Windows.">
+<meta property="og:title" content="Kusanagi"><meta property="og:description" content="A fast, free client for Minecraft: Java Edition with a galaxy look."><meta property="og:image" content="https://kusanagiclient.com/img/island.jpg">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Kusanagi</a><a href="#features">Features</a><a href="#install">Install</a><a href="store.html">Store</a><a href="#questions">Questions</a><a href="https://discord.gg/gPcEBK43cf">Discord</a></div></nav>
+
+<style>
+#top{position:relative;height:min(86vh,860px);min-height:560px;overflow:hidden;background:#140a30 url(img/island.jpg) 50% 50%/cover}
+#top canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s} #top canvas.on{opacity:1}
+#top::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,#0e0820b8 72%,var(--night));pointer-events:none}
+#top .wrap{position:absolute;z-index:1;left:0;right:0;bottom:48px}
+#top p{font-size:clamp(18px,2.2vw,23px);line-height:1.4;margin:14px 0 26px;max-width:34ch;text-shadow:0 2px 12px #06021a}
+#top h1{text-shadow:0 4px 28px #06021acc}
+.get{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.need{font-size:15px!important;margin:16px 0 0!important;color:var(--dim);max-width:none!important}
+</style>
+<header id="top"><canvas id="island" aria-hidden="true"></canvas><div class="wrap">
+<h1>Kusanagi</h1>
+<p>A fast, free client for Minecraft: Java Edition, wrapped in a galaxy.</p>
+<div class="get"></div>
+<p class="need">You need your own Minecraft: Java Edition account. Works on Macs with an Apple chip and 64-bit Windows 10 or 11.</p>
+</div></header>
+
+<style>
+#features{padding:88px 0 40px}
+.show{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px;align-items:center;margin-top:72px}
+.show:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)} .show:nth-of-type(even) img{order:-1}
+.show img{width:100%;aspect-ratio:964/660;object-fit:cover;object-position:0 0;border:1px solid var(--line);box-shadow:0 24px 70px #04010ccc}
+.show h3{font-size:clamp(25px,3vw,33px)} .show p{margin-top:12px;color:var(--dim)} .show p b{color:var(--text);font-weight:500}
+@media(max-width:800px){.show,.show:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.show:nth-of-type(even) img{order:0}}
+#more{background:linear-gradient(#0e0820e0,#0e0820e0),url(space/sky.jpg) 60% 50%/auto 100%;border-block:1px solid var(--line);margin-top:88px;padding:64px 0}
+#more dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:32px 40px} #more dt{font-weight:600;font-size:20px} #more dd{margin:6px 0 0;color:var(--dim)}
+</style>
+<main>
+<section id="features"><div class="wrap">
+<h2>Made for playing, not waiting</h2>
+<div class="show"><div><h3>Your skins, in 3D</h3><p>See the skin you're wearing, keep every one you've used, and switch back with one click.</p></div><img src="img/skins.webp" alt="The skins page, with a 3D character and two saved skins" loading="lazy"></div>
+<div class="show"><div><h3>Record it, then paste it</h3><p>Start and stop recording inside the game. When it's saved, press <b>Copy video</b> in chat and paste it to your friends. Screenshots work the same way.</p><p>Only the game is recorded: no notifications, no desktop, no sound.</p></div><img src="img/replay.webp" alt="The replay page, with recordings and screenshots" loading="lazy"></div>
+<div class="show"><div><h3>Mods without the folders</h3><p>Search for a mod, click install, and turn it on or off with a switch. Shaders and the speed boost are switches too.</p></div><img src="img/mods.webp" alt="The list of installed mods, each with a switch" loading="lazy"></div>
+</div></section>
+
+<section id="more"><div class="wrap"><dl>
+<div><dt>Join servers right away</dt><dd>After your first visit, a server's textures load while you're already playing.</dd></div>
+<div><dt>Switch account in game</dt><dd>Change to another of your accounts without closing Minecraft.</dd></div>
+<div><dt>Discord inside</dt><dd>One key opens Discord over the game. Messages pop up like advancements.</dd></div>
+<div><dt>Move anything</dt><dd>Press Right Shift to place and resize the scoreboard, armor and potions.</dd></div>
+<div><dt>Visual creative</dt><dd>Press Y to look through every item on any server. Only you can see it.</dd></div>
+<div><dt>Find each other</dt><dd>Friends on Kusanagi get a galaxy badge next to their name.</dd></div>
+</dl></div></section>
+
+<style>
+#install{padding:88px 0} .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px 72px;margin-top:40px}
+#install ol{padding-left:26px;margin-top:14px} #install li{margin-top:12px;padding-left:6px} #install li::marker{color:var(--lamp);font-weight:700}
+#install .get{margin-top:48px}
+#shop{background:url(tex/stone.png) 0 0/128px;image-rendering:pixelated;padding:60px 0} #shop .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between} #shop p{margin-top:10px}
+#questions{padding:88px 0} details{border-top:1px solid var(--line);padding:18px 0} details:last-child{border-bottom:1px solid var(--line)} summary{cursor:pointer;font-weight:600;font-size:20px;min-height:32px} details p{margin-top:10px;color:var(--dim)} #questions h2{margin-bottom:32px}
+</style>
+<section id="install"><div class="wrap">
+<h2>Two minutes to set up</h2>
+<p class="dim" style="margin-top:14px">Kusanagi is a small project without a paid developer certificate, so your computer warns you the first time. That's expected.</p>
+<div class="two">
+<div><h3>Mac</h3><ol><li>Open the download, then drag Kusanagi into Applications.</li><li>Open it. When your Mac says it can't check the app, click Done.</li><li>Go to System Settings, then Privacy &amp; Security. Scroll down and click <b>Open Anyway</b>.</li><li>Sign in with Microsoft and press Play.</li></ol></div>
+<div><h3>Windows</h3><ol><li>Open Kusanagi-Setup.exe.</li><li>If a blue “Windows protected your PC” box shows up, click <b>More info</b>, then <b>Run anyway</b>.</li><li>Sign in with Microsoft and press Play.</li></ol></div>
+</div>
+<div class="get"></div>
+</div></section>
+
+<section id="shop"><div class="wrap"><div><h2>Cosmetics are coming</h2><p>Things to wear that other people on Kusanagi can see.</p></div><a class="play" href="store.html">Visit the store</a></div></section>
+
+<section id="questions"><div class="wrap"><h2>Questions</h2>
+<details><summary>Is it free?</summary><p>Yes. The client and everything on this page is free. You do need to own Minecraft: Java Edition.</p></details>
+<details><summary>Do I have to install anything else?</summary><p>No. Kusanagi comes with Prism Launcher, a free open-source launcher, built in. It handles the Microsoft sign-in and starts the game. The first start downloads Minecraft, so it takes longer than the ones after.</p></details>
+<details><summary>Does Kusanagi see my password?</summary><p>No. You type it on Microsoft's own page. Your sign-in stays on your computer.</p></details>
+<details><summary>Is it allowed on every server?</summary><p>Servers make their own rules about clients and mods. Check them first, and turn off anything a server doesn't allow.</p></details>
+<details><summary>Is it safe for my worlds?</summary><p>Kusanagi keeps its own game folder, so worlds from another launcher aren't touched. Backups are still a good idea.</p></details>
+</div></section>
+<style>
+#discord{background:linear-gradient(90deg,#0e0820 20%,#0e082066),url(img/island.jpg) 50% 62%/cover;padding:88px 0;border-top:1px solid var(--line)} #discord p{margin:14px 0 26px;font-size:19px;max-width:44ch}
+</style>
+<section id="discord"><div class="wrap"><h2>Join the Discord</h2><p>Get help, share clips, vote on ideas and hear about new versions first.</p><a class="play" href="https://discord.gg/gPcEBK43cf">Join the server</a></div></section>
+</main>
+<footer><div class="wrap"><p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p><p>Kusanagi includes <a href="https://github.com/PrismLauncher/PrismLauncher">Prism Launcher</a> (GPL-3.0), unchanged. Kusanagi isn't part of the Prism Launcher project.</p></div></footer>
+<script src="site.js"></script>
+<script src="scene.js"></script>
+<script>
+{ const c = document.getElementById('island');
+  try { const s = window.KusanagiScene.create(c); s.play(!matchMedia('(prefers-reduced-motion: reduce)').matches); setTimeout(() => c.classList.add('on'), 1500); } catch { c.remove(); } }
+</script>
+</body>
+</html>
