@@ -59,15 +59,15 @@
 <style>
 #install{padding:88px 0} .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px 72px;margin-top:40px}
 #install ol{padding-left:26px;margin-top:14px} #install li{margin-top:12px;padding-left:6px} #install li::marker{color:var(--lamp);font-weight:700}
-#install .get{margin-top:48px}
+#install .get{margin-top:48px} .film{display:block;width:100%;height:auto;margin-top:18px;border:1px solid var(--line);background:var(--deep)}
 #shop{background:url(tex/stone.png) 0 0/128px;image-rendering:pixelated;padding:60px 0} #shop .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between} #shop p{margin-top:10px}
 #questions{padding:88px 0} details{border-top:1px solid var(--line);padding:18px 0} details:last-child{border-bottom:1px solid var(--line)} summary{cursor:pointer;font-weight:600;font-size:20px;min-height:32px} details p{margin-top:10px;color:var(--dim)} #questions h2{margin-bottom:32px}
 </style>
 <section id="install"><div class="wrap">
 <h2>Two minutes to set up</h2>
-<p class="dim" style="margin-top:14px">Kusanagi is a small project without a paid developer certificate, so your computer warns you the first time. That's expected.</p>
+<p class="dim" style="margin-top:14px">Kusanagi is a small project without a paid developer certificate, so your computer warns you the first time. That's expected. Only do this if you downloaded it from kusanagiclient.com.</p>
 <div class="two">
-<div><h3>Mac</h3><ol><li>Open the download, then drag Kusanagi into Applications.</li><li>Open it. When your Mac says it can't check the app, click Done.</li><li>Go to System Settings, then Privacy &amp; Security. Scroll down and click <b>Open Anyway</b>.</li><li>Sign in with Microsoft and press Play.</li></ol></div>
+<div><h3>Mac</h3><video class="film" src="img/mac-open.mp4" poster="img/mac-open.webp" width="960" height="676" muted loop playsinline controls preload="none" aria-label="Video of the steps: open Kusanagi, click Done, open System Settings, click Privacy and Security, click Open Anyway, then click Open."></video><ol><li>Open the download, then drag Kusanagi into Applications.</li><li>Open Kusanagi. When your Mac says it can't check the app, click <b>Done</b>.</li><li>Open <b>System Settings</b> and click <b>Privacy &amp; Security</b>.</li><li>Scroll down and click <b>Open Anyway</b>.</li><li>Click <b>Open</b>. Some Macs say Open Anyway again, or ask for your password.</li><li>Sign in with Microsoft and press Play.</li></ol></div>
 <div><h3>Windows</h3><ol><li>Open Kusanagi-Setup.exe.</li><li>If a blue “Windows protected your PC” box shows up, click <b>More info</b>, then <b>Run anyway</b>.</li><li>Sign in with Microsoft and press Play.</li></ol></div>
 </div>
 <div class="get"></div>
@@ -88,6 +88,12 @@
 <section id="discord"><div class="wrap"><h2>Join the Discord</h2><p>Get help, share clips, vote on ideas and hear about new versions first.</p><a class="play" href="https://discord.gg/gPcEBK43cf">Join the server</a></div></section>
 </main>
 <footer><div class="wrap"><p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p><p>Kusanagi includes <a href="https://github.com/PrismLauncher/PrismLauncher">Prism Launcher</a> (GPL-3.0), unchanged. Kusanagi isn't part of the Prism Launcher project.</p></div></footer>
+<style>
+.help{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:28px;overflow:auto;border:1px solid var(--line);background:var(--night);color:var(--text)} .help::backdrop{background:#05020dcc}
+.help h2{font-size:30px;outline:0} .help p{margin-top:10px} .help ol{padding-left:26px;margin-top:16px} .help li{margin-top:9px;padding-left:6px} .help li::marker{color:var(--lamp);font-weight:700} .help .play{margin-top:24px;border:0;font-family:inherit;cursor:pointer}
+</style>
+<dialog class="help" id="help-mac" aria-labelledby="hm"><h2 id="hm" tabindex="-1" autofocus>Your download is starting</h2><p>The first time, your Mac asks you to allow Kusanagi. Here's how:</p><video class="film" src="img/mac-open.mp4" poster="img/mac-open.webp" width="960" height="676" muted loop playsinline controls preload="none" aria-label="Video of the steps: open Kusanagi, click Done, open System Settings, click Privacy and Security, click Open Anyway, then click Open."></video><ol><li>Open the download, then drag Kusanagi into Applications.</li><li>Open Kusanagi. When your Mac says it can't check the app, click <b>Done</b>.</li><li>Open <b>System Settings</b> and click <b>Privacy &amp; Security</b>.</li><li>Scroll down and click <b>Open Anyway</b>.</li><li>Click <b>Open</b>. Some Macs say Open Anyway again, or ask for your password.</li></ol><p class="dim">You can find these steps again on this page, under Install.</p><button class="play" type="button">Got it</button></dialog>
+<dialog class="help" id="help-windows" aria-labelledby="hw"><h2 id="hw" tabindex="-1" autofocus>Your download is starting</h2><p>The first time, Windows may ask you to allow Kusanagi. Here's how:</p><ol><li>Open Kusanagi-Setup.exe.</li><li>If a blue “Windows protected your PC” box shows up, click <b>More info</b>, then <b>Run anyway</b>.</li><li>Sign in with Microsoft and press Play.</li></ol><p class="dim">You can find these steps again on this page, under Install.</p><button class="play" type="button">Got it</button></dialog>
 <script src="site.js"></script>
 <script src="scene.js"></script>
 <script>
