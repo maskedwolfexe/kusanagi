@@ -23,16 +23,16 @@
   {
     "name": "Galactic Bundle",
     "about": "A moving galaxy for your head, back and shoulders.",
-    "picture": "img/galactic.webp",
-    "video": "img/galactic.mp4",
+    "picture": "img/galactic.webp?v=2",
+    "video": "img/galactic.mp4?v=2",
     "inside": [
       [
         "Galaxy Bandana",
-        "The Kusanagi logo glows and shines on your forehead"
+        "Flowing galaxy cloth with a glowing Kusanagi logo"
       ],
       [
         "Star Wings",
-        "Small wings that flap and glow"
+        "Feathered galaxy wings that flap and glow"
       ],
       [
         "Nova",
